@@ -10,12 +10,17 @@
   let max = 0;
   let view;
   let motion;
+  let nativeMotion;
+  let scrollLimit;
+  let instantPosition;
+  let lastFrame;
   let wheelMode;
   let lastWheel = 0;
 
   const bounds = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
   const clamp = (value, limit) => Math.max(0, Math.min(limit, value));
   const stop = () => { motion = undefined; };
+  const interrupt = () => { stop(); nativeMotion = undefined; };
 
   function queue() {
     if (!frame) frame = requestAnimationFrame(update);
@@ -33,13 +38,27 @@
 
   function update(now) {
     frame = 0;
+    const elapsed = Math.max(1, Math.min(32, now - (lastFrame ?? now - 16)));
+    lastFrame = now;
     const resized = layoutDirty;
     if (resized) {
       layoutDirty = false;
       layoutObservers.forEach((observer) => observer());
       max = bounds();
     }
-    if (motion && document.body.classList.contains("is-locked")) stop();
+    const actual = scrollY;
+    const from = view?.y ?? actual;
+    const instant = instantPosition === actual;
+    instantPosition = undefined;
+    if (document.body.classList.contains("is-locked")) {
+      interrupt();
+    } else if (!instant && actual !== from && scrollLimit && !reducedMotion.matches) {
+      stop();
+      const direction = Math.sign(actual - from);
+      const base = nativeMotion?.direction === direction ? nativeMotion.target : from;
+      nativeMotion = { direction, target: clamp(base + actual - from, max) };
+    }
+    const limit = (target) => scrollLimit && !reducedMotion.matches ? scrollLimit(from, target, elapsed) : target;
     if (motion) {
       const state = motion;
       const goal = state.target = clamp(state.target, max);
@@ -52,10 +71,15 @@
       state.velocity = (state.velocity - rate * slope * dt) * decay;
       state.time = now;
       const settled = Math.abs(state.position - goal) < 0.48 && Math.abs(state.velocity) < 9;
-      const next = Math.round(settled ? goal : state.position);
-      if (next !== state.actual) window.scrollTo({ top: next, behavior: "instant" });
-      state.actual = scrollY;
-      if (settled) stop();
+      const proposed = Math.round(settled ? goal : state.position);
+      const next = state.throughStacks ? limit(proposed) : proposed;
+      if (next !== actual) window.scrollTo({ top: next, behavior: "instant" });
+      if (settled && next === Math.round(goal)) stop();
+    } else if (nativeMotion) {
+      const target = Math.round(clamp(nativeMotion.target, max));
+      const next = limit(target);
+      if (next !== actual) window.scrollTo({ top: next, behavior: "instant" });
+      if (next === target) nativeMotion = undefined;
     }
     const y = scrollY;
     if (dirty || !view || y !== view.y) {
@@ -64,18 +88,20 @@
       observers.forEach((observer) => observer(view));
     }
     if (!reducedMotion.matches && !document.hidden) renderers.forEach((render) => render(now, view));
-    if (motion || (!reducedMotion.matches && !document.hidden && renderers.size)) queue();
+    if (motion || nativeMotion || (!reducedMotion.matches && !document.hidden && renderers.size)) queue();
   }
 
-  function move(top, { instant = false, direction = 0 } = {}) {
+  function move(top, { instant = false, direction = 0, throughStacks = true } = {}) {
     const target = clamp(top, layoutDirty ? bounds() : max);
+    nativeMotion = undefined;
     if (instant || reducedMotion.matches) {
       stop();
       window.scrollTo({ top: target, behavior: "instant" });
+      instantPosition = scrollY;
       invalidate();
       return;
     }
-    if (!motion) motion = { position: scrollY, actual: scrollY, velocity: 0, started: performance.now() - 8 };
+    if (!motion) motion = { position: scrollY, velocity: 0, started: performance.now() - 8 };
     const distance = target - motion.position;
     const braking = motion.velocity * distance < 0;
     motion.rate = braking ? 28 : direction ? 20 : 19;
@@ -85,12 +111,14 @@
     }
     motion.target = target;
     motion.direction = direction;
+    motion.throughStacks = throughStacks;
     queue();
   }
 
   function by(delta, limit = Infinity) {
     const direction = Math.sign(delta);
     // A new direction should brake immediately, even after a burst of wheel events.
+    if (motion?.direction !== direction && motion && Math.abs(motion.position - scrollY) > 4) stop();
     const start = motion?.direction === direction ? motion.target : motion?.position ?? scrollY;
     const target = start + delta;
     const pending = Math.max(-limit, Math.min(limit, target - scrollY));
@@ -148,25 +176,25 @@
   });
 
   window.addEventListener("scroll", () => {
-    // Native touch, trackpad, scrollbar, and browser focus retain control.
-    const y = scrollY;
-    if (motion && Math.abs(y - motion.actual) > 1) stop();
-    if (y !== view?.y) queue();
+    if (scrollY !== view?.y) queue();
   }, { passive: true });
-  window.addEventListener("pointerdown", stop, { passive: true });
+  window.addEventListener("pointerdown", interrupt, { passive: true });
   window.addEventListener("resize", refresh);
   window.addEventListener("sa:ready", refresh);
   if ("ResizeObserver" in window) new ResizeObserver(refresh).observe(document.body);
-  window.addEventListener("pagehide", stop);
+  window.addEventListener("pagehide", interrupt);
   document.addEventListener("visibilitychange", invalidate);
   reducedMotion.addEventListener("change", () => {
-    stop();
+    interrupt();
     invalidate();
   });
 
   window.siteScroll = {
     to: move,
     refresh,
+    limitScroll(limit) {
+      scrollLimit = limit;
+    },
     onLayout(observer) {
       layoutObservers.add(observer);
       refresh();

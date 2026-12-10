@@ -5534,18 +5534,16 @@ html.home-page #main .gal-intro .gal-meta-row {
 }
 
 #main .is-pinned-stack .stacking-cards > * {
-    opacity: var(--card-reveal, 1);
-    scale: calc(0.97 + 0.03 * var(--card-reveal, 1));
+    scale: calc(0.955 + 0.045 * var(--card-reveal, 1));
     transform-origin: top center;
+}
+
+#main .is-pinned-stack .stacking-cards > [data-stack-state="waiting"] {
+    visibility: hidden;
 }
 
 #main .is-pinned-stack .stacking-cards > :is(:focus-within, .gal-glass-card:hover) {
     transform: none;
-}
-
-#main .is-pinned-stack .stacking-cards > :focus-within {
-    opacity: 1;
-    scale: 1;
 }
 
 .grain {

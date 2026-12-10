@@ -107,7 +107,7 @@
   }));
   if (decks.length) {
     const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
-    const clampProgress = (value) => Math.min(1, Math.max(0, value));
+    let ranges = [];
     const updateDecks = () => {
       const headerHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--compact-header-h"));
       const available = innerHeight - headerHeight;
@@ -138,25 +138,54 @@
         if (!deck.active) return;
         const sectionTop = layoutTop(deck.section);
         deck.start = sectionTop - deck.top;
-        deck.step = step;
-        deck.cardStarts = deck.cardOffsets.map((offset, index) => index < deck.first
-          ? sectionTop + deck.inset + offset - innerHeight + 12
-          : deck.start + (index - deck.first) * step);
+        deck.ranges = deck.cardOffsets.map((offset, index) => {
+          const naturalStart = sectionTop + deck.inset + offset - innerHeight + 12;
+          const length = index < deck.first ? 76 : step;
+          const start = index < deck.first
+            ? Math.min(Math.round(naturalStart), deck.start - length * (deck.first - index))
+            : deck.start + (index - deck.first) * step;
+          return { start, end: start + length };
+        });
+        // Equal row offsets and short cards can otherwise share a reveal interval.
+        for (let index = deck.first - 2; index >= 0; index -= 1) {
+          const range = deck.ranges[index];
+          const end = Math.min(range.end, deck.ranges[index + 1].start);
+          deck.ranges[index] = { start: end - (range.end - range.start), end };
+        }
         deck.lastY = undefined;
       });
+      ranges = decks.filter((deck) => deck.active).flatMap((deck) => deck.ranges);
     };
     siteScroll.onLayout(updateDecks);
+    const limitRange = (from, target, elapsed) => {
+      if (from === target) return target;
+      const forward = target > from;
+      const range = forward
+        ? ranges.find(({ start, end }) => end > from && start < target)
+        : ranges.findLast(({ start, end }) => start < from && end > target);
+      if (!range) return target;
+      const { start, end } = range;
+      // Paint each boundary and give every card time to settle, even on a fling.
+      if (forward && from < start) return start;
+      if (!forward && from > end) return end;
+      const distance = Math.max(1, Math.floor((end - start) * elapsed / 160));
+      return forward ? Math.min(target, end, from + distance) : Math.max(target, start, from - distance);
+    };
+    siteScroll.limitScroll(limitRange);
     siteScroll.onFrame(({ y }) => {
       for (const deck of decks) {
         if (!deck.active) continue;
-        const { cards, first, step, cardStarts } = deck;
-        const position = Math.max(cardStarts[0], Math.min(cardStarts.at(-1) + step, y));
+        const { cards, ranges } = deck;
+        const position = Math.max(ranges[0].start, Math.min(ranges.at(-1).end, y));
         if (position === deck.lastY) continue;
         deck.lastY = position;
         cards.forEach((card, index) => {
-          const progress = clampProgress((position - cardStarts[index]) / (index < first ? 76 : step));
+          const { start, end } = ranges[index];
+          const progress = Math.max(0, Math.min(1, (position - start) / (end - start)));
           const eased = progress * progress * (3 - 2 * progress);
           const amount = eased.toFixed(3);
+          const state = position <= start ? "waiting" : position >= end ? "shown" : "revealing";
+          if (card.dataset.stackState !== state) card.dataset.stackState = state;
           if (card.style.getPropertyValue("--card-reveal") !== amount) card.style.setProperty("--card-reveal", amount);
         });
       }
@@ -205,8 +234,8 @@
     if (process) {
       let fraction = (height / 2 + y - processStart) / processHeight;
       if (processDeck?.active) {
-        const first = processDeck.cardStarts[0];
-        const last = processDeck.cardStarts.at(-1) + processDeck.step;
+        const first = processDeck.ranges[0].start;
+        const last = processDeck.ranges.at(-1).end;
         fraction = (y - first) / (last - first);
       }
       const progress = Math.max(0, Math.min(1, fraction));
@@ -310,7 +339,7 @@
         ? stops.find((x) => x > left + 2) ?? max
         : stops.findLast((x) => x < left - 2) ?? 0;
       if (pinned) {
-        siteScroll.to(start + target);
+        siteScroll.to(start + target, { throughStacks: false });
       } else {
         rail.scrollTo({ left: target, behavior: reduceMotion ? "instant" : "smooth" });
       }
@@ -444,7 +473,7 @@
         target.tabIndex = -1;
         target.focus({ preventScroll: true });
       }
-      siteScroll.to(id === "#top" ? 0 : layoutTop(target) - offset);
+      siteScroll.to(id === "#top" ? 0 : layoutTop(target) - offset, { throughStacks: false });
       history.replaceState(null, "", id);
     });
   });
