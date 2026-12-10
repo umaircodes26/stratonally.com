@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en" class="home-page">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("is-loading");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<title>Straton Ally | Digital Engineering &amp; Technology Partner</title>
+<meta name="description" content="Straton Ally combines strategy, product design and software engineering to build websites, applications and operational platforms around real business problems.">
+<meta name="theme-color" content="#060907">
+<meta property="og:title" content="Straton Ally | Digital Engineering &amp; Technology Partner">
+<meta property="og:description" content="We engineer websites, applications and connected systems that move your business forward. Strategy. Design. Engineering.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/office.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="preload" href="assets/fonts/OverusedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261210-terrain">
+</head>
+<body class="home-page gal-page">
+
+<div class="sa-loader" id="saLoader" aria-hidden="true">
+  <div class="sa-loader-logo"><span class="sa-loader-ring" aria-hidden="true"></span><img src="assets/animatelogo.png" alt="Straton Ally" width="640" height="720" decoding="async"></div>
+  <div class="sa-loader-num" data-sa-loader-num>0%</div>
+</div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<canvas class="gal-terrain" id="galTerrain" aria-hidden="true"></canvas>
+<div class="gal-scrim" aria-hidden="true"></div>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.7 7.4L3.5 20.5l1.5-4.2a8.5 8.5 0 1 1 15.5-4.7Z"/><path d="M8.6 8.4c.4 2 2.9 4.6 5 5.4l1.8-1.6 2 1.5"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.9"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4.5 4.5 19.5 19.5M19.5 4.5 4.5 19.5"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M7.6 10.2V17M7.6 7.3v.1M11.4 17v-4.2c0-1.6 1-2.6 2.4-2.6s2.3 1 2.3 2.6V17"/></symbol>
+  <symbol id="i-be" viewBox="0 0 24 24"><path d="M3.5 7.4h5.9c1.5 0 2.5.8 2.5 2.1s-1 2.2-2.5 2.2H3.5Zm0 4.3h6.3c1.7 0 2.7.9 2.7 2.3s-1 2.4-2.7 2.4H3.5Z"/><path d="M14.9 13.2h5.6c0-2.6-1.2-4.1-3.1-4.1s-3.1 1.3-3.1 3.2 1.2 3.2 3.1 3.2c1.3 0 2.3-.6 2.8-1.6"/><path d="M16.1 6.1h4.1"/></symbol>
+  <symbol id="i-dr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M4.5 9.7c4.6.5 9.5-.9 12.1-4M20.2 10.5c-5.5-.6-10.4 1.7-12.5 6.7M9.3 3.9c2.6 3.2 4.4 6.8 5.2 11.4"/></symbol>
+  <symbol id="i-bark" viewBox="0 0 24 24"><ellipse cx="8" cy="8.6" rx="2" ry="2.6"/><ellipse cx="16" cy="8.6" rx="2" ry="2.6"/><ellipse cx="4.8" cy="13.7" rx="1.8" ry="2.2"/><ellipse cx="19.2" cy="13.7" rx="1.8" ry="2.2"/><path d="M12 12.5c2.6 0 5 2 5 4.2 0 1.7-1.4 2.8-3.2 2.8-1 0-1.3-.4-1.8-.4s-.8.4-1.8.4c-1.8 0-3.2-1.1-3.2-2.8 0-2.2 2.4-4.2 5-4.2Z"/></symbol>
+  <symbol id="i-tp" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 10l6.1-.8Z"/></symbol>
+  <symbol id="i-clutch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.4 8.6a4.4 4.4 0 1 0 0 6.8"/></symbol>
+  <symbol id="i-google" viewBox="0 0 24 24"><path d="M20 12.2c0 4.6-3.1 7.8-8 7.8a8 8 0 1 1 0-16c2.1 0 3.9.8 5.2 2.1l-2.2 2.1A5.3 5.3 0 0 0 12 6.9a5.1 5.1 0 1 0 0 10.2c2.6 0 4.3-1.5 4.6-3.6H12v-2.6h8Z"/></symbol>
+</svg>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="header-brand" href="#top" aria-label="Straton Ally home">
+      <img src="assets/logo.png" alt="Straton Ally" width="4256" height="1366" fetchpriority="high" decoding="async">
+    </a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="services.html">Services</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="insights.html">Insights</a>
+      <a href="contact.html" class="header-project">Start a Project <span aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay" id="menuBtn">
+      <span class="bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<div class="progress" aria-hidden="true">
+  <span class="progress-num" id="progressNum">0%</span>
+  <span class="bar"><i id="progressBar"></i></span>
+</div>
+<a class="to-top" href="#top" id="toTop"><span>Back to top</span><span aria-hidden="true">↑</span></a>
+
+<div class="menu-overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
+  <button class="menu-close" type="button" id="menuClose">Close <span aria-hidden="true">×</span></button>
+  <nav aria-label="Full-screen navigation">
+    <div class="menu-row">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="services.html">Services</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="work.html">Work</a>
+    </div>
+    <div class="menu-row">
+      <a href="about.html">About</a>
+      <a href="insights.html">Insights</a>
+      <a href="contact.html">Start a Project</a>
+    </div>
+  </nav>
+</div>
+
+<main id="main" class="gal-main">
+
+  <!-- HERO -->
+  <section class="gal-stage gal-intro" id="top" aria-labelledby="hero-title">
+    <p class="stage-kicker mono">
+      <span>Strategy. Design. Engineering.</span>
+      <span>Your technology partner</span>
+    </p>
+
+    <div class="front-hero-copy">
+      <h1 class="gal-word display" id="hero-title">
+        <span class="intro-title-line"><span class="split" data-split>Digital.</span></span>
+        <span class="intro-title-line intro-title-continuation"><span class="split" data-split data-delay="140">With purpose.</span></span>
+      </h1>
+      <p class="gal-note mono reveal">We engineer websites, applications and connected systems that move your business forward.</p>
+      <a class="arrow-link" href="#contact"><span>Build something that matters</span><span class="arw" aria-hidden="true">↗</span></a>
+    </div>
+
+    <div class="gal-intro-bottom">
+      <div class="gal-meta-row">
+        <a class="arrow-link gal-scroll-cue" href="#about"><span class="arw" aria-hidden="true">↓</span><span>Scroll to discover</span></a>
+        <span class="mono front-hero-caption">Precision in the details.<br>Purpose in the bigger picture.</span>
+        <div class="front-hero-actions"><span class="mono">Straton Ally</span><button class="gal-share mono" type="button" id="galShare">Share</button></div>
+      </div>
+    </div>
+    <!-- MARQUEE RIBBON -->
+    <div class="marquee gal-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Strategy before software.</span>
+        <span class="marquee-item is-accent">Precision meets purpose.</span>
+        <span class="marquee-item">Straton Ally</span>
+        <span class="marquee-item">Precision in the details.</span>
+        <span class="marquee-item is-accent">Purpose in the bigger picture.</span>
+        <span class="marquee-item">Strategy before software.</span>
+        <span class="marquee-item is-accent">Precision meets purpose.</span>
+        <span class="marquee-item">Straton Ally</span>
+        <span class="marquee-item">Precision in the details.</span>
+        <span class="marquee-item is-accent">Purpose in the bigger picture.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / THE WAY WE THINK (Philosophy) -->
+  <section class="gal-stage gal-panel-stage" id="about" aria-labelledby="aboutTitle">
+    <div class="gal-stage-wrap">
+      <div class="eyebrow-row">
+        <p class="label">01 / The way we think</p>
+        <p class="mono">↘</p>
+      </div>
+      <div class="philosophy-statement">
+        <h2 class="gal-word gal-word--md display" id="aboutTitle"><span class="split" data-split>Built around your business.</span><span class="philosophy-subtitle">Considered down to the last detail.</span></h2>
+        <div class="gal-stage-copy reveal">
+          <p class="body-copy">Before a build starts, Straton Ally maps workflows, users, constraints, integrations and success criteria. The result is software that feels considered in the interface and durable in the architecture.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gal-stage gal-index capabilities-section" id="services" aria-labelledby="galCapabilitiesIndex">
+    <div class="gal-index-head">
+      <p class="label">Core capabilities</p>
+      <h2 class="gal-word gal-word--md display" id="galCapabilitiesIndex"><span class="split" data-split>Six disciplines, one delivery team.</span></h2>
+    </div>
+
+    <div class="capability-browser">
+    <div class="capability-links" role="tablist" aria-label="Straton Ally capabilities">
+      <button class="tag" type="button" role="tab" id="capability-1-tab" aria-controls="capability-1" aria-selected="true" data-capability-tab="capability-1">Website Development</button>
+      <button class="tag" type="button" role="tab" id="capability-2-tab" aria-controls="capability-2" aria-selected="false" tabindex="-1" data-capability-tab="capability-2">Web Applications</button>
+      <button class="tag" type="button" role="tab" id="capability-3-tab" aria-controls="capability-3" aria-selected="false" tabindex="-1" data-capability-tab="capability-3">Mobile Applications</button>
+      <button class="tag" type="button" role="tab" id="capability-4-tab" aria-controls="capability-4" aria-selected="false" tabindex="-1" data-capability-tab="capability-4">ERP Solutions</button>
+      <button class="tag" type="button" role="tab" id="capability-5-tab" aria-controls="capability-5" aria-selected="false" tabindex="-1" data-capability-tab="capability-5">CRM Systems</button>
+      <button class="tag" type="button" role="tab" id="capability-6-tab" aria-controls="capability-6" aria-selected="false" tabindex="-1" data-capability-tab="capability-6">HRM Platforms</button>
+    </div>
+    <div id="capability-cards">
+      <article class="gal-card capability-panel" role="tabpanel" id="capability-1" aria-labelledby="capability-1-tab">
+        <div class="gal-card-media preview-media"><img src="assets/videos/website.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-preview-video><source data-src="assets/videos/website.mp4" type="video/mp4"></video></div>
+        <div class="gal-card-body">
+          <div class="gal-card-head"><h3>Website Development</h3><span class="mono">01</span></div>
+          <p>Corporate websites, marketing systems, e-commerce and content platforms engineered for speed, governance and conversion quality.</p>
+          <ul class="gal-tag-list"><li>Headless CMS</li><li>WordPress</li><li>Shopify</li><li>Performance engineering</li></ul>
+          <a class="arrow-link" href="services.html#website-development"><span>Explore this service</span><span class="arw" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="gal-card capability-panel" role="tabpanel" id="capability-2" aria-labelledby="capability-2-tab" hidden>
+        <div class="gal-card-media preview-media"><img src="assets/videos/webapp.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-preview-video><source data-src="assets/videos/webapp.mp4" type="video/mp4"></video></div>
+        <div class="gal-card-body">
+          <div class="gal-card-head"><h3>Web Applications</h3><span class="mono">02</span></div>
+          <p>SaaS products, portals, dashboards and internal systems shaped around workflow, roles, permissions and data.</p>
+          <ul class="gal-tag-list"><li>SaaS</li><li>Dashboards</li><li>Customer portals</li><li>API integrations</li></ul>
+          <a class="arrow-link" href="services.html#web-applications"><span>Explore this service</span><span class="arw" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="gal-card capability-panel" role="tabpanel" id="capability-3" aria-labelledby="capability-3-tab" hidden>
+        <div class="gal-card-media preview-media"><img src="assets/videos/mobile.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-preview-video><source data-src="assets/videos/mobile.mp4" type="video/mp4"></video></div>
+        <div class="gal-card-body">
+          <div class="gal-card-head"><h3>Mobile Applications</h3><span class="mono">03</span></div>
+          <p>Cross-platform mobile products with authentication, real-time data, scalable APIs and clear release operations.</p>
+          <ul class="gal-tag-list"><li>iOS</li><li>Android</li><li>React Native</li><li>Flutter</li></ul>
+          <a class="arrow-link" href="services.html#mobile-applications"><span>Explore this service</span><span class="arw" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="gal-card capability-panel" role="tabpanel" id="capability-4" aria-labelledby="capability-4-tab" hidden>
+        <div class="gal-card-media preview-media"><img src="assets/videos/erp.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-preview-video><source data-src="assets/videos/erp.mp4" type="video/mp4"></video></div>
+        <div class="gal-card-body">
+          <div class="gal-card-head"><h3>ERP Solutions</h3><span class="mono">04</span></div>
+          <p>Finance, procurement, inventory, operations and reporting systems that connect organizational work.</p>
+          <ul class="gal-tag-list"><li>Finance</li><li>Inventory</li><li>Procurement</li><li>Reporting</li></ul>
+          <a class="arrow-link" href="services.html#erp-solutions"><span>Explore this service</span><span class="arw" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="gal-card capability-panel" role="tabpanel" id="capability-5" aria-labelledby="capability-5-tab" hidden>
+        <div class="gal-card-media preview-media"><img src="assets/videos/crm.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-preview-video><source data-src="assets/videos/crm.mp4" type="video/mp4"></video></div>
+        <div class="gal-card-body">
+          <div class="gal-card-head"><h3>CRM Systems</h3><span class="mono">05</span></div>
+          <p>Lead management, pipelines, customer records, communication history, automation and analytics.</p>
+          <ul class="gal-tag-list"><li>Pipelines</li><li>Automation</li><li>Analytics</li><li>Integrations</li></ul>
+          <a class="arrow-link" href="services.html#crm-systems"><span>Explore this service</span><span class="arw" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="gal-card capability-panel" role="tabpanel" id="capability-6" aria-labelledby="capability-6-tab" hidden>
+        <div class="gal-card-media preview-media"><img src="assets/videos/hrm.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-preview-video><source data-src="assets/videos/hrm.mp4" type="video/mp4"></video></div>
+        <div class="gal-card-body">
+          <div class="gal-card-head"><h3>HRM Platforms</h3><span class="mono">06</span></div>
+          <p>Employee records, attendance, payroll, leave, approvals and workforce administration.</p>
+          <ul class="gal-tag-list"><li>Attendance</li><li>Payroll</li><li>Approvals</li><li>Workforce data</li></ul>
+          <a class="arrow-link" href="services.html#hrm-platforms"><span>Explore this service</span><span class="arw" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </div>
+    </div>
+  </section>
+
+  <!-- 03 / SOLUTIONS -->
+  <section class="stack-sequence gal-stage gal-panel-stage" id="solutions" aria-labelledby="solutionsTitle">
+    <div class="stack-pin">
+      <div class="stack-content">
+    <div class="gal-stage-wrap front-solutions">
+      <div class="front-solutions-intro">
+        <p class="label">Solutions</p>
+        <h2 class="gal-word gal-word--md display" id="solutionsTitle"><span class="split" data-split>Built around business problems.</span></h2>
+        <div class="gal-stage-copy reveal">
+          <p class="body-copy">Teams rarely need “an app” in isolation. They need product clarity, operational control, reliable data, faster workflows or a better customer path.</p>
+        </div>
+      </div>
+      <div class="gal-glass-grid front-solution-list stacking-cards">
+        <article class="gal-glass-card">
+          <span class="num">01 / LAUNCH</span>
+          <h3>Launch a Digital Product</h3>
+          <p>From product architecture through interface design, engineering and release planning.</p>
+        </article>
+        <article class="gal-glass-card">
+          <span class="num">02 / MODERNIZE</span>
+          <h3>Modernize Legacy Operations</h3>
+          <p>Replace fragmented tools and manual processes with connected systems.</p>
+        </article>
+        <article class="gal-glass-card">
+          <span class="num">03 / AUTOMATE</span>
+          <h3>Automate Business Workflows</h3>
+          <p>Reduce repetitive administration through carefully scoped software and integrations.</p>
+        </article>
+        <article class="gal-glass-card">
+          <span class="num">04 / INTELLIGENCE</span>
+          <h3>Centralize Business Intelligence</h3>
+          <p>Turn disconnected operational information into usable reporting and decisions.</p>
+        </article>
+      </div>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK ARCHITECTURE -->
+  <section class="gal-stage gal-index concept-section" id="work" aria-labelledby="galWorkIndex">
+    <div class="gal-index-head">
+      <p class="label">Work architecture</p>
+      <h2 class="gal-word gal-word--md display" id="galWorkIndex"><span class="split" data-split>A few possibilities. A bigger perspective.</span></h2>
+      <p class="body-copy">Explorations in product, operations and commerce. Concept studies that show the kinds of systems we build.</p>
+    </div>
+
+    <div class="gal-cards concept-cards" id="concepts">
+      <a class="gal-card reveal" href="#contact">
+        <div class="gal-card-bar"><span></span><span></span><span></span><em>01 / Product Platform</em></div>
+        <div class="gal-card-media concept-media">
+          <img src="assets/concepts/banking.jpg" srcset="assets/concepts/banking-640.jpg 640w, assets/concepts/banking.jpg 1280w" sizes="(min-width: 1050px) 650px, (min-width: 821px) 58vw, calc(100vw - 40px)" width="1280" height="720" alt="Banking concept with account balances, spending charts, and a digital debit card." loading="lazy" decoding="async">
+        </div>
+        <div class="gal-card-body">
+          <div class="gal-card-head"><h3>Neo Banking Platform</h3><span class="mono">Concept study</span></div>
+          <p>A clearer relationship with money. Structured around clarity, speed and trust.</p>
+        </div>
+      </a>
+
+      <a class="gal-card reveal" href="#contact">
+        <div class="gal-card-bar"><span></span><span></span><span></span><em>02 / Operations</em></div>
+        <div class="gal-card-media concept-media">
+          <img src="assets/concepts/erp.jpg" srcset="assets/concepts/erp-640.jpg 640w, assets/concepts/erp.jpg 1280w" sizes="(min-width: 1050px) 650px, (min-width: 821px) 58vw, calc(100vw - 40px)" width="1280" height="720" alt="ERP command center with inventory, production, and procurement dashboards." loading="lazy" decoding="async">
+        </div>
+        <div class="gal-card-body">
+          <div class="gal-card-head"><h3>ERP Command Hub</h3><span class="mono">Concept study</span></div>
+          <p>All systems. One place. Unified operational visibility across departments.</p>
+        </div>
+      </a>
+
+      <a class="gal-card reveal" href="#contact">
+        <div class="gal-card-bar"><span></span><span></span><span></span><em>03 / Commerce</em></div>
+        <div class="gal-card-media concept-media">
+          <img src="assets/concepts/omnichannel.jpg" srcset="assets/concepts/omnichannel-640.jpg 640w, assets/concepts/omnichannel.jpg 1280w" sizes="(min-width: 1050px) 650px, (min-width: 821px) 58vw, calc(100vw - 40px)" width="1280" height="720" alt="An outdoor storefront, inventory dashboard, and matching mobile product page." loading="lazy" decoding="async">
+        </div>
+        <div class="gal-card-body">
+          <div class="gal-card-head"><h3>Omnichannel Commerce Suite</h3><span class="mono">Concept study</span></div>
+          <p>Connected commerce. Unified storefronts, inventory and fulfillment.</p>
+        </div>
+      </a>
+    </div>
+    <div class="work-nav content-controls" role="group" aria-label="Explore the possibilities">
+      <button type="button" data-browse="concept-prev" aria-label="Previous concept">←</button>
+      <span class="work-count" data-browse-count="concept" aria-live="polite">01 / 03</span>
+      <button type="button" data-browse="concept-next" aria-label="Next concept">→</button>
+    </div>
+    <p class="mono concept-instruction">Explore the possibilities</p>
+  </section>
+
+  <!-- 05 / HOW WORK MOVES (Process) -->
+  <section class="stack-sequence gal-stage gal-panel-stage delivery-process" id="process" aria-labelledby="processTitle">
+    <div class="stack-pin">
+      <div class="stack-content">
+    <div class="gal-stage-wrap process-layout">
+      <div class="process-intro">
+        <p class="label">How work moves</p>
+        <h2 class="gal-word gal-word--md display" id="processTitle"><span class="split" data-split>Good work. No shortcuts.</span></h2>
+        <p class="body-copy">One connected process, from the first question to what comes next.</p>
+        <div class="process-meter" aria-hidden="true"></div>
+      </div>
+      <ol class="process-list stacking-cards">
+        <li class="reveal">
+          <span class="num">01</span>
+          <h3>Discover</h3>
+          <p>Map goals, users, workflows and constraints.</p>
+        </li>
+        <li class="reveal">
+          <span class="num">02</span>
+          <h3>Define</h3>
+          <p>Shape scope, system model and delivery priorities.</p>
+        </li>
+        <li class="reveal">
+          <span class="num">03</span>
+          <h3>Design</h3>
+          <p>Prototype the interface and operational logic.</p>
+        </li>
+        <li class="reveal">
+          <span class="num">04</span>
+          <h3>Engineer</h3>
+          <p>Build with clean architecture and testable parts.</p>
+        </li>
+        <li class="reveal">
+          <span class="num">05</span>
+          <h3>Validate</h3>
+          <p>Check usability, performance, accessibility and release risk.</p>
+        </li>
+        <li class="reveal">
+          <span class="num">06</span>
+          <h3>Evolve</h3>
+          <p>Measure, refine and extend the product over time.</p>
+        </li>
+      </ol>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 / INSIGHTS -->
+  <section class="stack-sequence gal-stage gal-panel-stage" id="insights" aria-labelledby="insightsTitle">
+    <div class="stack-pin">
+      <div class="stack-content">
+    <div class="gal-stage-wrap">
+      <div class="eyebrow-row">
+        <p class="label">06 / Insights</p>
+        <p class="mono">Technology Stack</p>
+      </div>
+      <div class="gal-stage-head">
+        <h2 class="gal-word gal-word--md display" id="insightsTitle"><span class="split" data-split>The right tools. For the right reasons.</span></h2>
+        <div class="gal-stage-copy reveal">
+          <p class="body-copy">These panels are ready for future video drops, while the current content keeps the strategy readable today.</p>
+        </div>
+      </div>
+      <div class="gal-glass-grid gal-glass-grid--4 stacking-cards">
+        <article class="gal-glass-card">
+          <span class="num">01</span>
+          <h3>Web Engineering</h3>
+          <p>React, Next.js, TypeScript, Node.js, APIs, performance and accessibility.</p>
+        </article>
+        <article class="gal-glass-card">
+          <span class="num">02</span>
+          <h3>Mobile</h3>
+          <p>React Native, Flutter, authentication, API integration and scalable release paths.</p>
+        </article>
+        <article class="gal-glass-card">
+          <span class="num">03</span>
+          <h3>Commerce &amp; CMS</h3>
+          <p>Shopify, Magento, WordPress, Webflow, headless content and e-commerce workflows.</p>
+        </article>
+        <article class="gal-glass-card">
+          <span class="num">04</span>
+          <h3>Backend &amp; Data</h3>
+          <p>Databases, cloud systems, real-time infrastructure, reporting and integrations.</p>
+        </article>
+      </div>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 / PROJECT INQUIRY -->
+  <section class="gal-stage gal-panel-stage" id="contact" aria-labelledby="contactTitle">
+    <div class="gal-stage-wrap">
+      <div class="eyebrow-row">
+        <p class="label">07 / Project inquiry</p>
+        <p class="mono">03 Short steps</p>
+      </div>
+      <div class="gal-inquiry-wrap">
+        <div class="gal-stage-copy">
+          <h2 class="gal-word gal-word--md display" id="contactTitle"><span class="split" data-split>What should we build next?</span></h2>
+          <p class="lede reveal" style="margin-top:20px;">Start with the problem worth solving. Outline your project in three short steps and save a brief for your first conversation.</p>
+          <div class="contact-aside reveal" style="margin-top:24px;">
+            <div class="contact-detail">
+              <span class="k">Email</span>
+              <a href="mailto:info@stratonally.com">info@stratonally.com</a>
+            </div>
+            <div class="contact-detail">
+              <span class="k">Phone</span>
+              <a href="tel:+12139930155">+1 (213) 993-0155</a>
+            </div>
+            <div class="contact-detail">
+              <span class="k">WhatsApp</span>
+              <a href="https://wa.me/12139930155" target="_blank" rel="noopener noreferrer">+1 (213) 993-0155</a>
+            </div>
+            <div class="contact-detail">
+              <span class="k">Studio</span>
+              <span>15301 Ventura Blvd, Sherman Oaks, CA 91403, USA</span>
+            </div>
+            <div class="contact-detail">
+              <span class="k">Offices</span>
+              <span>Karachi &amp; Faisalabad · One delivery standard</span>
+            </div>
+          </div>
+          <div class="gal-outro-links reveal" style="justify-content:flex-start;margin-top:24px;">
+            <a class="arrow-link" href="contact.html"><span>Open full contact page</span><span class="arw" aria-hidden="true">↗</span></a>
+            <a class="arrow-link" href="work.html"><span>Open the work</span><span class="arw" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <form class="gal-inquiry-form reveal" id="inquiryForm" novalidate>
+          <div class="gal-form-heading">
+            <span data-form-count>01 / 03</span>
+            <span data-form-title>Your details</span>
+          </div>
+
+          <fieldset class="is-active" data-form-step="0" data-step-title="Your details">
+            <legend>Your details</legend>
+            <label>Name
+              <input name="name" autocomplete="name" placeholder="Your full name" required>
+            </label>
+            <label>Work Email
+              <input name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+            </label>
+            <label>Company
+              <input name="company" autocomplete="organization" placeholder="Company or studio name" required>
+            </label>
+          </fieldset>
+
+          <fieldset data-form-step="1" data-step-title="The project">
+            <legend>The project</legend>
+            <label>Project Type
+              <select name="project" required>
+                <option value="">Select one</option>
+                <option>Website</option>
+                <option>Web Application</option>
+                <option>Mobile Application</option>
+                <option>ERP</option>
+                <option>CRM</option>
+                <option>HRM</option>
+                <option>E-commerce</option>
+                <option>Product Design</option>
+                <option>Other</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset data-form-step="2" data-step-title="The ambition">
+            <legend>The ambition</legend>
+            <label>Project Description
+              <textarea name="description" rows="5" placeholder="Describe the problem, goals, timeline or key integrations..." required></textarea>
+            </label>
+          </fieldset>
+
+          <div class="gal-form-actions">
+            <button class="gal-btn-ghost" type="button" data-form-back hidden>← Back</button>
+            <button class="gal-btn-primary" type="submit" data-form-next>Next step ↗</button>
+          </div>
+          <p class="gal-form-note">Your brief stays on this device. Nothing is sent automatically.</p>
+          <p class="gal-form-status" role="status" aria-live="polite" data-form-status></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#top" aria-label="Straton Ally home"><img src="assets/logo.png" alt="Straton Ally" width="150" height="38" loading="lazy" decoding="async"></a>
+      <p>Strategy. Design. Engineering. Technology partner for websites, applications and connected systems.</p>
+    </div>
+
+    <div class="footer-col">
+      <h5>Menu</h5>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Social</h5>
+      <ul class="social-links">
+        <li><a href="https://wa.me/12139930155" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a></li>
+        <li><a href="contact.html"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg><span>Instagram</span></a></li>
+        <li><a href="contact.html"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span>X</span></a></li>
+        <li><a href="contact.html"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg><span>LinkedIn</span></a></li>
+        <li><a href="contact.html"><svg class="ico" aria-hidden="true"><use href="#i-be"/></svg><span>Behance</span></a></li>
+        <li><a href="contact.html"><svg class="ico" aria-hidden="true"><use href="#i-dr"/></svg><span>Dribbble</span></a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><span class="footer-contact-label">Email</span> <a href="mailto:info@stratonally.com">info@stratonally.com</a></li>
+        <li><span class="footer-contact-label">Phone</span> <a href="tel:+12139930155">+1 (213) 993-0155</a></li>
+        <li><span class="footer-contact-label">Studio</span> <span>15301 Ventura Blvd, Sherman Oaks, CA 91403, USA</span></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Our Platforms</h5>
+      <ul class="social-links">
+        <li><a href="contact.html"><svg class="ico" aria-hidden="true"><use href="#i-bark"/></svg><span>Bark</span></a></li>
+        <li><a href="contact.html"><svg class="ico" aria-hidden="true"><use href="#i-tp"/></svg><span>Trustpilot</span></a></li>
+        <li><a href="contact.html"><svg class="ico" aria-hidden="true"><use href="#i-clutch"/></svg><span>Clutch</span></a></li>
+        <li><a href="contact.html"><svg class="ico" aria-hidden="true"><use href="#i-google"/></svg><span>Google</span></a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© <span id="year">2026</span> Straton Ally</span>
+    <div class="links">
+      <span class="footer-policy-label">Policies</span>
+      <a href="refund-policy.html">Refund Policy</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="scroll.js?v=20261209-pinned"></script>
+<script src="script.js?v=20261210-terrain"></script>
+<script src="gallery.js?v=20261210-terrain"></script>
+<script src="cursor.js?v=20261209-pointer"></script>
+<script src="media.js?v=20261209-smooth-media"></script>
+</body>
+</html>

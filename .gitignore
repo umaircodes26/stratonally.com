@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.local-backup/
+verification/
+.cache/
+.tmp/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.bak
+*.tmp
+*.log

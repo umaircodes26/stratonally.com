@@ -1,0 +1,11 @@
+{
+  "name": "straton-ally-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "start": "npm run build && npm run preview"
+  }
+}
