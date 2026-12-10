@@ -107,7 +107,7 @@
   }));
   if (decks.length) {
     const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
-    let ranges = [];
+    let previousFrame;
     const updateDecks = () => {
       const headerHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--compact-header-h"));
       const available = innerHeight - headerHeight;
@@ -138,6 +138,8 @@
         if (!deck.active) return;
         const sectionTop = layoutTop(deck.section);
         deck.start = sectionTop - deck.top;
+        deck.visibleStart = sectionTop - innerHeight;
+        deck.visibleEnd = sectionTop + deck.section.offsetHeight;
         deck.ranges = deck.cardOffsets.map((offset, index) => {
           const naturalStart = sectionTop + deck.inset + offset - innerHeight + 12;
           const length = index < deck.first ? 76 : step;
@@ -152,39 +154,34 @@
           const end = Math.min(range.end, deck.ranges[index + 1].start);
           deck.ranges[index] = { start: end - (range.end - range.start), end };
         }
-        deck.lastY = undefined;
+        deck.progress = undefined;
       });
-      ranges = decks.filter((deck) => deck.active).flatMap((deck) => deck.ranges);
     };
     siteScroll.onLayout(updateDecks);
-    const limitRange = (from, target, elapsed) => {
-      if (from === target) return target;
-      const forward = target > from;
-      const range = forward
-        ? ranges.find(({ start, end }) => end > from && start < target)
-        : ranges.findLast(({ start, end }) => start < from && end > target);
-      if (!range) return target;
-      const { start, end } = range;
-      // Paint each boundary and give every card time to settle, even on a fling.
-      if (forward && from < start) return start;
-      if (!forward && from > end) return end;
-      const distance = Math.max(1, Math.floor((end - start) * elapsed / 160));
-      return forward ? Math.min(target, end, from + distance) : Math.max(target, start, from - distance);
-    };
-    siteScroll.limitScroll(limitRange);
-    siteScroll.onFrame(({ y }) => {
+    siteScroll.onFrame(({ y }, now) => {
+      const elapsed = Math.max(1, Math.min(32, now - (previousFrame ?? now - 16)));
+      previousFrame = now;
       for (const deck of decks) {
         if (!deck.active) continue;
-        const { cards, ranges } = deck;
-        const position = Math.max(ranges[0].start, Math.min(ranges.at(-1).end, y));
-        if (position === deck.lastY) continue;
-        deck.lastY = position;
+        const { cards, ranges, visibleStart, visibleEnd, progress: previous } = deck;
+        const target = ranges.reduce((value, { start, end }) =>
+          value + Math.max(0, Math.min(1, (y - start) / (end - start))), 0);
+        let position = target;
+        if (previous !== undefined && y >= visibleStart && y < visibleEnd && target !== previous) {
+          // If a native fling skips ahead, catch up in the cards without moving the page.
+          const budget = Math.abs(target - previous) > 1 ? elapsed / 95 : Infinity;
+          position = target > previous
+            ? Math.min(target, Math.floor(previous) + 1, previous + budget)
+            : Math.max(target, Math.ceil(previous) - 1, previous - budget);
+          if (position !== target) siteScroll.requestFrame();
+        }
+        if (position === previous) continue;
+        deck.progress = position;
         cards.forEach((card, index) => {
-          const { start, end } = ranges[index];
-          const progress = Math.max(0, Math.min(1, (position - start) / (end - start)));
+          const progress = Math.max(0, Math.min(1, position - index));
           const eased = progress * progress * (3 - 2 * progress);
           const amount = eased.toFixed(3);
-          const state = position <= start ? "waiting" : position >= end ? "shown" : "revealing";
+          const state = progress === 0 ? "waiting" : progress === 1 ? "shown" : "revealing";
           if (card.dataset.stackState !== state) card.dataset.stackState = state;
           if (card.style.getPropertyValue("--card-reveal") !== amount) card.style.setProperty("--card-reveal", amount);
         });
@@ -234,9 +231,7 @@
     if (process) {
       let fraction = (height / 2 + y - processStart) / processHeight;
       if (processDeck?.active) {
-        const first = processDeck.ranges[0].start;
-        const last = processDeck.ranges.at(-1).end;
-        fraction = (y - first) / (last - first);
+        fraction = processDeck.progress / processDeck.cards.length;
       }
       const progress = Math.max(0, Math.min(1, fraction));
       if (progress !== lastProcess) process.style.setProperty("--process-progress", progress);
@@ -339,7 +334,7 @@
         ? stops.find((x) => x > left + 2) ?? max
         : stops.findLast((x) => x < left - 2) ?? 0;
       if (pinned) {
-        siteScroll.to(start + target, { throughStacks: false });
+        siteScroll.to(start + target);
       } else {
         rail.scrollTo({ left: target, behavior: reduceMotion ? "instant" : "smooth" });
       }
@@ -473,7 +468,7 @@
         target.tabIndex = -1;
         target.focus({ preventScroll: true });
       }
-      siteScroll.to(id === "#top" ? 0 : layoutTop(target) - offset, { throughStacks: false });
+      siteScroll.to(id === "#top" ? 0 : layoutTop(target) - offset);
       history.replaceState(null, "", id);
     });
   });

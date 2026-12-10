@@ -2376,7 +2376,6 @@ body:not(.home-page) .to-top {
     display: block;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 0.45s ease;
 }
 
 .gal-terrain.is-ready {
