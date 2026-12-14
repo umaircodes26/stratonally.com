@@ -2463,20 +2463,26 @@ body:not(.home-page) .to-top {
 }
 
 .gal-note {
-    margin: 0 auto;
-    max-width: 58ch;
-    text-align: center;
-    font-size: clamp(12px, 0.95vw, 14px);
-    line-height: 1.75;
-    letter-spacing: 0.12em;
+    width: fit-content;
+    max-width: min(100%, var(--hero-note-width, 41rem));
+    margin: 0;
+    padding: clamp(1rem, 1.35vw, 1.75rem) clamp(1.25rem, 1.8vw, 2.125rem);
+    text-align: left;
+    font-size: clamp(0.9rem, 0.78rem + 0.2vw, 0.975rem);
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+    overflow-wrap: anywhere;
     color: rgba(235, 245, 238, 0.92);
     text-shadow: 0 2px 18px rgba(6, 9, 7, 0.95);
     background: rgba(6, 9, 7, 0.82);
-    padding: 12px 22px;
     border-radius: 10px;
     border: 1px solid rgba(173, 255, 66, 0.14);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
+}
+
+:is(html.home-page, .about-page) .gal-intro {
+    --hero-note-width: 33rem;
 }
 
 .gal-meta-row {
@@ -3556,10 +3562,6 @@ body:not(.home-page) .to-top {
     font-weight: 400;
 }
 
-.gal-intro .gal-note {
-    font-size: var(--hero-copy-size, clamp(1rem, 1.16vw, 1.14rem));
-}
-
 html.home-page .gal-intro h1 {
     font-size: clamp(6rem, 12vw, 12rem);
     font-weight: 600;
@@ -3567,10 +3569,6 @@ html.home-page .gal-intro h1 {
 
 html.home-page .gal-intro h2 {
     font-size: clamp(3.5rem, 7.2vw, 7.6rem);
-}
-
-html.home-page .gal-intro {
-    --hero-copy-size: clamp(1rem, 1.25vw, 1.2rem);
 }
 
 html.home-page .stage-kicker,
@@ -3591,14 +3589,6 @@ html.home-page .gal-scroll-cue .arw {
     font-size: 0.75rem;
 }
 
-.services-page .gal-intro {
-    --hero-copy-size: clamp(0.95rem, 1.2vw, 1.15rem);
-}
-
-.work-page .gal-intro {
-    --hero-copy-size: clamp(1rem, 1.3vw, 1.2rem);
-}
-
 .work-page .gal-intro h1 {
     font-size: clamp(5.1rem, 10vw, 11rem);
     font-weight: 600;
@@ -3610,11 +3600,6 @@ html.home-page .gal-scroll-cue .arw {
 
 .about-page .gal-intro {
     --hero-title-size: clamp(3rem, 6.8vw, 5rem);
-    --hero-copy-size: 0.98rem;
-}
-
-.contact-page .gal-intro {
-    --hero-copy-size: 0.95rem;
 }
 
 :is(.solutions-page, .insights-page, .about-page) .stage-kicker > span:first-child {
@@ -3968,10 +3953,6 @@ html.home-page #contact .gal-word--md {
 @media (max-width: 760px) {
     .menu-overlay nav a {
         font-size: clamp(2.2rem, 12vw, 4rem);
-    }
-
-    html.home-page .gal-intro {
-        --hero-copy-size: 0.95rem;
     }
 
     html.home-page .gal-intro h1 {
@@ -4384,16 +4365,6 @@ html.home-page #work .gal-caption {
     line-height: 1.12;
 }
 
-.gal-intro .gal-note {
-    width: min(100%, 48ch);
-    margin-inline: auto;
-    padding: clamp(1.125rem, 1.75vw, 2rem) clamp(1.25rem, 2.1vw, 2.5rem);
-    font-size: var(--type-body);
-    line-height: 1.7;
-    letter-spacing: 0.075em;
-    overflow-wrap: anywhere;
-}
-
 html .gal-intro .gal-meta-row {
     gap: 0.75rem 1.25rem;
     margin-top: 1.15rem;
@@ -4570,11 +4541,6 @@ html.home-page #main :is([aria-labelledby="galCapabilitiesIndex"], [aria-labelle
     font-size: 0.76em;
     font-weight: 400;
     text-align: right;
-}
-
-#main .gal-intro .gal-note {
-    margin-inline: 0;
-    text-align: left;
 }
 
 html.home-page #main .gal-intro {
@@ -4764,7 +4730,7 @@ html.home-page #main .gal-intro {
     gap: clamp(1rem, 4vw, 3.75rem);
     padding: clamp(1.25rem, 3vw, 2.5rem);
     border: 1px solid var(--br-subtle);
-    background: var(--card-surface);
+    background: rgb(17 24 19 / 0.34);
     scroll-margin-top: calc(var(--header-h) + 0.75rem);
 }
 
@@ -4821,7 +4787,6 @@ html.home-page #main .gal-intro {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: contain;
-    background: var(--base);
 }
 
 #main .solution-signals .solution-card {
@@ -5169,17 +5134,6 @@ html.home-page #main .gal-intro {
     gap: clamp(0.85rem, 2.5vh, 1.5rem);
 }
 
-#main .front-hero-copy .gal-note {
-    width: min(100%, 42ch);
-    padding: 0;
-    border: 0;
-    background: none;
-    backdrop-filter: none;
-    font-family: var(--font-sans);
-    letter-spacing: normal;
-    text-transform: none;
-}
-
 #main .front-hero-copy .arrow-link {
     min-height: 44px;
 }
@@ -5363,22 +5317,6 @@ html.home-page #main .gal-intro .gal-meta-row {
 
     #main .concept-cards .gal-card-body {
         justify-content: end;
-    }
-
-    #main .split-intro {
-        display: grid;
-        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-        grid-template-rows: auto 1fr auto;
-        align-items: center;
-        column-gap: clamp(2rem, 6vw, 6rem);
-    }
-
-    .split-intro > :is(.stage-kicker, .gal-intro-bottom) {
-        grid-column: 1 / -1;
-    }
-
-    #main .split-intro .gal-note {
-        justify-self: end;
     }
 
     .detail-ledger-copy {
@@ -5585,6 +5523,10 @@ html.home-page #main .gal-intro .gal-meta-row {
     background: var(--surface);
 }
 
+.service-entry .preview-media {
+    background: transparent;
+}
+
 .preview-media > :is(img, video) {
     position: absolute;
     inset: 0;
@@ -5608,15 +5550,14 @@ html.home-page #main .gal-intro .gal-meta-row {
     object-fit: cover;
 }
 
-/* Homepage composition keeps the full animated scene on the open side. */
 html.home-page #main .gal-intro {
     display: grid;
-    grid-template-rows: auto minmax(min-content, 1fr) auto auto;
+    grid-template-rows: auto minmax(min-content, 1fr) auto auto auto;
     padding-inline: var(--header-gutter);
 }
 
 #main .front-hero-copy {
-    align-self: center;
+    align-self: end;
     gap: clamp(1rem, 2.8vh, 1.65rem);
     width: min(100%, 53rem);
     padding-block: clamp(0.5rem, 3vh, 1.75rem);
@@ -5635,13 +5576,6 @@ html.home-page #main .gal-intro {
     margin-top: 0.16em;
 }
 
-#main .front-hero-copy .gal-note {
-    width: min(100%, 42ch);
-    font-size: clamp(1rem, 0.925rem + 0.35vw, 1.2rem);
-    color: var(--fg);
-    text-shadow: 0 1px 12px var(--base);
-}
-
 #main .front-hero-copy > .arrow-link {
     min-height: 48px;
     padding: 0.85rem 1.25rem;
@@ -5658,6 +5592,33 @@ html.home-page #main .gal-intro {
 
 html.home-page #main .gal-intro .gal-marquee {
     margin-inline: calc(-1 * var(--header-gutter));
+}
+
+@media (min-width: 1000px) {
+    #main .split-intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+        grid-template-rows: auto minmax(min-content, 1fr) auto;
+        align-items: center;
+        column-gap: clamp(1.5rem, 3vw, 4rem);
+    }
+
+    .split-intro > :is(.stage-kicker, .gal-intro-bottom, .gal-marquee) {
+        grid-column: 1 / -1;
+    }
+
+    .split-intro .gal-note {
+        justify-self: end;
+    }
+
+    html.home-page #main .split-intro {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto minmax(min-content, 1fr) auto auto;
+    }
+
+    #main .front-hero-copy {
+        align-self: center;
+    }
 }
 
 :root {
