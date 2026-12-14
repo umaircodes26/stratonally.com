@@ -23,6 +23,8 @@
     --fg-tertiary: #75877b;
     --surface: #111813;
     --surface-hover: #1b261e;
+    --card-surface: rgb(17 24 19 / 0.62);
+    --card-surface-hover: rgb(27 38 30 / 0.72);
     --br-subtle: rgba(173, 255, 66, 0.16);
     --br-strong: rgba(173, 255, 66, 0.36);
     --font-display: "Segoe UI", "Overused Grotesk", system-ui, -apple-system, sans-serif;
@@ -2562,7 +2564,7 @@ body:not(.home-page) .to-top {
     padding: 8px;
     border: 1px solid rgba(173, 255, 66, 0.16);
     border-radius: 9px;
-    background: rgba(8, 13, 10, 0.78);
+    background: var(--card-surface);
     transition: transform 0.6s var(--ease-out), border-color 0.4s ease, background 0.4s ease;
 }
 
@@ -2577,7 +2579,7 @@ body:not(.home-page) .to-top {
 .gal-card:hover {
     transform: translateY(-6px);
     border-color: rgba(173, 255, 66, 0.45);
-    background: rgba(12, 15, 20, 0.74);
+    background: var(--card-surface-hover);
 }
 
 .gal-card-bar {
@@ -3030,14 +3032,14 @@ body:not(.home-page) .to-top {
     padding: clamp(22px, 2.4vw, 34px);
     border: 1px solid rgba(173, 255, 66, 0.16);
     border-radius: 10px;
-    background: rgba(8, 13, 10, 0.78);
+    background: var(--card-surface);
     transition: transform 0.5s var(--ease-out), border-color 0.35s ease, background 0.35s ease;
 }
 
 .gal-glass-card:hover {
     transform: translateY(-4px);
     border-color: rgba(173, 255, 66, 0.48);
-    background: rgba(13, 21, 16, 0.84);
+    background: var(--card-surface-hover);
 }
 
 .gal-glass-card .num {
@@ -3282,7 +3284,7 @@ body:not(.home-page) .to-top {
 .gal-page .office,
 .gal-page .insight,
 .gal-page .principle {
-    background: rgba(8, 13, 10, 0.78);
+    background: var(--card-surface);
 }
 
 .gal-page .row {
@@ -4385,8 +4387,11 @@ html.home-page #work .gal-caption {
 .gal-intro .gal-note {
     width: min(100%, 48ch);
     margin-inline: auto;
+    padding: clamp(1.125rem, 1.75vw, 2rem) clamp(1.25rem, 2.1vw, 2.5rem);
     font-size: var(--type-body);
-    line-height: 1.65;
+    line-height: 1.7;
+    letter-spacing: 0.075em;
+    overflow-wrap: anywhere;
 }
 
 html .gal-intro .gal-meta-row {
@@ -4513,7 +4518,7 @@ html.home-page #main :is([aria-labelledby="galCapabilitiesIndex"], [aria-labelle
     min-width: 0;
     gap: 0.875rem;
     padding: clamp(0.875rem, 2vw, 1.5rem);
-    background: var(--base);
+    background: var(--card-surface);
 }
 
 .team-rail .person-art {
@@ -4759,7 +4764,7 @@ html.home-page #main .gal-intro {
     gap: clamp(1rem, 4vw, 3.75rem);
     padding: clamp(1.25rem, 3vw, 2.5rem);
     border: 1px solid var(--br-subtle);
-    background: var(--surface);
+    background: var(--card-surface);
     scroll-margin-top: calc(var(--header-h) + 0.75rem);
 }
 
@@ -4918,7 +4923,7 @@ body.home-page #main > :is(.work-showcase, .policy-layout) {
     flex-basis: var(--work-card-width);
     justify-content: start;
     gap: 0.9rem;
-    background: var(--base);
+    background: var(--card-surface);
 }
 
 .work-preview {
@@ -5618,16 +5623,16 @@ html.home-page #main .gal-intro {
 }
 
 #main .front-hero-copy h1.gal-word {
-    font-size: clamp(3.2rem, 2rem + 5.8vw, 8rem);
-    line-height: 0.97;
-    letter-spacing: -0.045em;
+    font-size: clamp(3.35rem, 2.1rem + 6.5vw, 9rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
 }
 
 #main .front-hero-copy .intro-title-continuation {
     color: var(--brand);
-    font-size: 0.73em;
-    margin-top: 0.13em;
-    letter-spacing: -0.035em;
+    font-size: 0.76em;
+    margin-top: 0.16em;
 }
 
 #main .front-hero-copy .gal-note {
